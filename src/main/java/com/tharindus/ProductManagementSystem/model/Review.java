@@ -1,5 +1,6 @@
 package com.tharindus.ProductManagementSystem.model;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -33,6 +34,7 @@ public class Review {
         createdAt = LocalDateTime.now();
     }
 
+    @JsonManagedReference
     @ManyToOne
     @JoinColumn(name = "product_id", referencedColumnName = "product_id")
     private Product product;
